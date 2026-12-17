@@ -1,0 +1,5 @@
+# Chrome-generated indexed ruleset cache (created when the extension is loaded unpacked)
+_metadata/
+.tmp/
+.DS_Store
+*.log

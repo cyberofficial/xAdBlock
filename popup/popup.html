@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xAdBlock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="../icons/icon48.png" width="36" height="36" alt="">
+    <div class="brand">
+      <h1>xAdBlock</h1>
+      <p class="tagline">Ads off. Timeline on.</p>
+    </div>
+    <span id="statusPill" class="pill active">Active</span>
+  </header>
+
+  <main>
+    <section class="panel toggle-panel" aria-labelledby="toggleTitle">
+      <div class="toggle-copy">
+        <h2 id="toggleTitle">Enable xAdBlock</h2>
+        <p>Hides promoted posts in Home, search, profiles, and replies.</p>
+      </div>
+      <label class="switch">
+        <input id="enabled" type="checkbox" checked aria-label="Enable xAdBlock">
+        <span class="slider" aria-hidden="true"></span>
+      </label>
+    </section>
+
+    <section class="panel mode-panel" aria-labelledby="modeTitle">
+      <div class="mode-head">
+        <h2 id="modeTitle">Mode</h2>
+        <span class="mode-hint" id="modeHint">Blocking + hiding</span>
+      </div>
+      <div class="segmented" role="radiogroup" aria-label="Blocking mode">
+        <button type="button" id="modeActive" class="seg-btn selected" role="radio" aria-checked="true">Active</button>
+        <button type="button" id="modePassive" class="seg-btn" role="radio" aria-checked="false">Passive</button>
+      </div>
+      <p class="mode-desc" id="modeDesc">Hard-blocks ad sidecars and strips promoted posts from timeline responses before they load.</p>
+    </section>
+
+    <section class="stats" aria-label="Blocking statistics">
+      <div class="stat primary">
+        <span class="stat-label">Ads blocked</span>
+        <span class="stat-value" id="blockedTotal">0</span>
+        <span class="stat-hint">total, all time</span>
+      </div>
+      <div class="stat secondary">
+        <span class="stat-label">On this page</span>
+        <span class="stat-value" id="blockedPage">&mdash;</span>
+        <span class="stat-hint" id="pageHint">Open x.com</span>
+      </div>
+    </section>
+
+    <section class="sidecar-row" aria-label="Sidecar blocking">
+      <div class="sidecar-copy">
+        <strong>Ad tracking sidecars</strong>
+        <span>impression log + measurement</span>
+      </div>
+      <span id="sidecarStatus" class="sidecar-status blocked">Blocked</span>
+    </section>
+  </main>
+
+  <footer>
+    <button id="reset" type="button" class="reset">Reset total</button>
+    <span class="privacy">Local only &middot; no data leaves your browser</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

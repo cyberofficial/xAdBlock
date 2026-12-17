@@ -1,0 +1,4 @@
+/* xAdBlock: applied to promoted posts, their timeline cell, and promoted trends. */
+.xadblock-hidden {
+  display: none !important;
+}

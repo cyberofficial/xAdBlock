@@ -1,0 +1,43 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "promoted_content/log.json",
+      "requestDomains": [
+        "x.com",
+        "api.x.com",
+        "twitter.com",
+        "api.twitter.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "ping",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/measurement/",
+      "requestDomains": [
+        "ads-api.x.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "ping",
+        "other",
+        "image",
+        "sub_frame"
+      ]
+    }
+  }
+]

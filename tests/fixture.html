@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>xAdBlock fixture</title>
+  <link rel="stylesheet" href="../content/content.css">
+  <style>
+    body { font: 14px/1.4 system-ui, sans-serif; margin: 24px; max-width: 760px; }
+    article[data-testid="tweet"], [data-testid="trend"] { border: 1px solid #ccd6dd; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+    [data-testid="cellInnerDiv"] { margin: 10px 0; }
+    .header-row { display: flex; justify-content: space-between; gap: 12px; }
+    .fake-body { margin-top: 6px; color: #333; }
+    .sidebar { border-top: 2px solid #000; margin-top: 24px; padding-top: 10px; }
+    #results li { margin: 4px 0; }
+    .x-list { list-style: none; padding: 0; margin: 12px 0; }
+    .x-list > li { border: 1px solid #ccd6dd; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+    .header-row-new { display: flex; justify-content: space-between; gap: 12px; }
+    .pass { color: #067d3b; font-weight: 600; }
+    .fail { color: #b00020; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>xAdBlock detector fixture</h1>
+  <p>This offline page mirrors the X markup observed on 2026-12-17 and the redesigned 2026-12-20 frontend, and verifies the content script.</p>
+
+  <main>
+    <h2>Timeline</h2>
+
+    <!-- Ad: label only. Expected hidden. -->
+    <div data-testid="cellInnerDiv">
+      <article data-testid="tweet" id="adLabelOnly">
+        <div>
+          <div class="header-row">
+            <div data-testid="User-Name"><span>Acme Cloud</span> <span>@acmecloud</span></div>
+            <div>
+              <div><span>Ad</span></div>
+              <button data-testid="caret" aria-label="More"></button>
+            </div>
+          </div>
+          <div data-testid="tweetText"><span>Buy Acme Cloud today.</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Ad: promoted wrapper only (no visible Ad label). Expected hidden. -->
+    <div data-testid="cellInnerDiv">
+      <div data-testid="placementTracking">
+        <div data-testid="top-impression-pixel"></div>
+        <div data-testid="left-impression-pixel"></div>
+        <article data-testid="tweet" id="adWrapperOnly">
+          <div>
+            <div class="header-row">
+              <div data-testid="User-Name"><span>Wrapper Co</span> <span>@wrapperco</span></div>
+              <div><button data-testid="caret" aria-label="More"></button></div>
+            </div>
+            <div data-testid="tweetText"><span>Promoted by wrapper metadata.</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Organic: body text is exactly "Ad". Expected visible. -->
+    <div data-testid="cellInnerDiv">
+      <article data-testid="tweet" id="organicBodyAd">
+        <div>
+          <div class="header-row">
+            <div data-testid="User-Name"><span>Regular User</span> <span>@regular</span></div>
+            <div><button data-testid="caret" aria-label="More"></button></div>
+          </div>
+          <div data-testid="tweetText"><span>Ad</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Organic: display name is exactly "Ad". Expected visible. -->
+    <div data-testid="cellInnerDiv">
+      <article data-testid="tweet" id="organicNameAd">
+        <div>
+          <div class="header-row">
+            <div data-testid="User-Name"><span>Ad</span> <span>@ad_person</span></div>
+            <div><button data-testid="caret" aria-label="More"></button></div>
+          </div>
+          <div data-testid="tweetText"><span>Just a normal post from a person named Ad.</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Organic: body mentions "Sponsored" but is not a promoted post. Expected visible. -->
+    <div data-testid="cellInnerDiv">
+      <article data-testid="tweet" id="organicSponsoredBody">
+        <div>
+          <div class="header-row">
+            <div data-testid="User-Name"><span>News Desk</span> <span>@newsdesk</span></div>
+            <div><button data-testid="caret" aria-label="More"></button></div>
+          </div>
+          <div data-testid="tweetText"><span>This article is not Sponsored content.</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Organic: plain normal post. Expected visible. -->
+    <div data-testid="cellInnerDiv">
+      <article data-testid="tweet" id="organicNormal">
+        <div>
+          <div class="header-row">
+            <div data-testid="User-Name"><span>Normal Person</span> <span>@normal</span></div>
+            <div><button data-testid="caret" aria-label="More"></button></div>
+          </div>
+          <div data-testid="tweetText"><span>Hello timeline.</span></div>
+        </div>
+      </article>
+    </div>
+
+    <h2>Comments / replies</h2>
+    <section id="commentReplies">
+      <div data-testid="cellInnerDiv">
+        <article data-testid="tweet">
+          <div>
+            <div class="header-row">
+              <div data-testid="User-Name"><span>Commenter</span> <span>@commenter</span></div>
+              <div><button data-testid="caret" aria-label="More"></button></div>
+            </div>
+            <div data-testid="tweetText"><span>An organic reply.</span></div>
+          </div>
+        </article>
+      </div>
+      <!-- Ad interleaved in replies. Expected hidden. -->
+      <div data-testid="cellInnerDiv">
+        <div data-testid="placementTracking">
+          <div data-testid="top-impression-pixel"></div>
+          <article data-testid="tweet" id="adComment">
+            <div>
+              <div class="header-row">
+                <div data-testid="User-Name"><span>Reply Advertiser</span> <span>@replyad</span></div>
+                <div>
+                  <div><span>Ad</span></div>
+                  <button data-testid="caret" aria-label="More"></button>
+                </div>
+              </div>
+              <div data-testid="tweetText"><span>An ad inside the comments.</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <aside class="sidebar">
+      <h2>Trends</h2>
+      <div data-testid="trend" id="promotedTrend">
+        <div><div><span>Promoted by Acme</span></div></div>
+      </div>
+      <div data-testid="trend" id="organicTrend">
+        <div><div><span>Trending topic</span></div></div>
+      </div>
+    </aside>
+
+    <h2>New frontend (2026-12-20)</h2>
+    <ul class="x-list">
+      <!-- New-frontend ad. Expected hidden. -->
+      <li>
+        <div role="article">
+          <article role="none" id="newAdPost">
+            <div class="header-row-new">
+              <div data-anchor-to-hovered-child="">
+                <div data-post-avatar="true"></div>
+                <div id="_newad-author"><span>Advertiser</span> <span>@advertiser</span></div>
+              </div>
+              <div>
+                <a id="_newad-promoted" href="/advertiser">Ad</a>
+                <button data-slot="xds-menu-trigger" aria-label="More" type="button"></button>
+              </div>
+            </div>
+            <div class="fake-body">New frontend promoted post.</div>
+          </article>
+        </div>
+      </li>
+
+      <!-- New-frontend organic post whose display name is Ad. Expected visible. -->
+      <li>
+        <div role="article">
+          <article role="none" id="newOrganicNameAd">
+            <div class="header-row-new">
+              <div data-anchor-to-hovered-child="">
+                <div data-post-avatar="true"></div>
+                <div id="_newname-author"><span>Ad</span> <span>@ad_person</span></div>
+              </div>
+              <div><button data-slot="xds-menu-trigger" aria-label="More" type="button"></button></div>
+            </div>
+            <div class="fake-body">Just a normal post from a person named Ad.</div>
+          </article>
+        </div>
+      </li>
+
+      <!-- New-frontend organic post whose body text is Ad. Expected visible. -->
+      <li>
+        <div role="article">
+          <article role="none" id="newOrganicBodyAd">
+            <div class="header-row-new">
+              <div data-anchor-to-hovered-child="">
+                <div data-post-avatar="true"></div>
+                <div id="_newbody-author"><span>Regular User</span> <span>@regular</span></div>
+              </div>
+              <div><button data-slot="xds-menu-trigger" aria-label="More" type="button"></button></div>
+            </div>
+            <div class="fake-body">Ad</div>
+          </article>
+        </div>
+      </li>
+
+      <!-- New-frontend normal organic post. Expected visible. -->
+      <li>
+        <div role="article">
+          <article role="none" id="newOrganicNormal">
+            <div class="header-row-new">
+              <div data-anchor-to-hovered-child="">
+                <div data-post-avatar="true"></div>
+                <div id="_newnormal-author"><span>Normal Person</span> <span>@normal</span></div>
+              </div>
+              <div><button data-slot="xds-menu-trigger" aria-label="More" type="button"></button></div>
+            </div>
+            <div class="fake-body">Hello new timeline.</div>
+          </article>
+        </div>
+      </li>
+    </ul>
+
+    <aside class="sidebar">
+      <h2>New trends</h2>
+      <ul class="x-list">
+        <!-- New-frontend promoted trend. Expected hidden. -->
+        <li id="newPromotedTrend">
+          <div role="link" data-href="/search?q=Promo&amp;src=promoted_trend_click">
+            <div><span>Promo Trend</span></div>
+            <div><span data-icon="icon-promoted-square-fill"></span><span>Promoted by Acme</span></div>
+          </div>
+        </li>
+        <!-- New-frontend organic trend. Expected visible. -->
+        <li id="newOrganicTrend">
+          <div role="link" data-href="/search?q=Organic">
+            <div><span>Organic trend</span></div>
+          </div>
+        </li>
+      </ul>
+    </aside>
+  </main>
+
+  <h2>Results</h2>
+  <ul id="results"></ul>
+
+  <script src="../content/content.js"></script>
+  <script>
+    const cases = [
+      { id: 'adLabelOnly', hidden: true, note: 'timeline ad with Ad label' },
+      { id: 'adWrapperOnly', hidden: true, note: 'timeline ad via placementTracking wrapper' },
+      { id: 'adComment', hidden: true, note: 'ad interleaved in comments' },
+      { id: 'promotedTrend', hidden: true, note: 'promoted sidebar trend' },
+      { id: 'organicBodyAd', hidden: false, note: 'organic post whose text is Ad' },
+      { id: 'organicNameAd', hidden: false, note: 'organic user named Ad' },
+      { id: 'organicSponsoredBody', hidden: false, note: 'organic post mentioning Sponsored' },
+      { id: 'organicNormal', hidden: false, note: 'normal organic post' },
+      { id: 'organicTrend', hidden: false, note: 'normal sidebar trend' },
+      { id: 'newAdPost', hidden: true, note: 'new frontend promoted post' },
+      { id: 'newPromotedTrend', hidden: true, note: 'new frontend promoted trend' },
+      { id: 'newOrganicNameAd', hidden: false, note: 'new frontend organic user named Ad' },
+      { id: 'newOrganicBodyAd', hidden: false, note: 'new frontend organic post whose text is Ad' },
+      { id: 'newOrganicNormal', hidden: false, note: 'new frontend normal organic post' },
+      { id: 'newOrganicTrend', hidden: false, note: 'new frontend normal sidebar trend' }
+    ];
+
+    function isHidden(el) {
+      return el.classList.contains('xadblock-hidden') ||
+        !!el.closest('.xadblock-hidden') ||
+        getComputedStyle(el).display === 'none';
+    }
+
+    function run() {
+      const results = [];
+      for (const c of cases) {
+        const el = document.getElementById(c.id);
+        const hidden = el ? isHidden(el) : false;
+        results.push({ ...c, actualHidden: hidden, pass: !!el && hidden === c.hidden });
+      }
+      const allPass = results.every(r => r.pass);
+      const list = document.getElementById('results');
+      for (const r of results) {
+        const li = document.createElement('li');
+        li.className = r.pass ? 'pass' : 'fail';
+        li.textContent = (r.pass ? 'PASS' : 'FAIL') + ' — ' + r.note +
+          ' (expected ' + (r.hidden ? 'hidden' : 'visible') + ', got ' + (r.actualHidden ? 'hidden' : 'visible') + ')';
+        list.appendChild(li);
+      }
+      document.title = allPass ? 'xAdBlock fixture: PASS' : 'xAdBlock fixture: FAIL';
+      window.__fixtureResult = { allPass, results };
+    }
+
+    window.addEventListener('load', () => setTimeout(run, 900));
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "xAdBlock",
+  "short_name": "xAdBlock",
+  "version": "1.2.0",
+  "description": "Hides promoted posts on X (x.com) with Active network blocking and Passive hide-only modes.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://x.com/*",
+    "https://api.x.com/*",
+    "https://twitter.com/*",
+    "https://api.twitter.com/*",
+    "https://ads-api.x.com/*"
+  ],
+  "action": {
+    "default_title": "xAdBlock",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "content/page-hook.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "xadblock_ads",
+        "enabled": true,
+        "path": "rules/ads.json"
+      }
+    ]
+  }
+}
