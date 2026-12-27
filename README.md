@@ -5,6 +5,10 @@ A Chrome Manifest V3 extension that removes promoted posts and promoted trends o
 - **Active** — blocks X's ad-tracking sidecars and strips promoted entries out of timeline GraphQL responses before X renders them, plus DOM hiding as a fallback.
 - **Passive** — lets ads and their sidecars load normally, then hides promoted posts and trends in the DOM.
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/iaofjojgeafcnoilbkkoimgmbdiefngg?label=Chrome%20Web%20Store&style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/xadblock/iaofjojgeafcnoilbkkoimgmbdiefngg)
+
+Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/xadblock/iaofjojgeafcnoilbkkoimgmbdiefngg).
+
 Updated for the redesigned X frontend rolled out on **2026-12-20**; the previous 2026-12-17 markup is still supported.
 
 ## Modes
@@ -67,6 +71,14 @@ Active mode consists of three layers:
 - The old impression sidecar was `POST https://x.com/i/api/1.1/promoted_content/log.json`; the DNR rule covers both old and new hosts.
 
 ## Install
+
+### Chrome Web Store
+
+Install xAdBlock from the Chrome Web Store:
+
+https://chromewebstore.google.com/detail/xadblock/iaofjojgeafcnoilbkkoimgmbdiefngg
+
+### Manual install (unpacked)
 
 1. Open `chrome://extensions` in Chrome.
 2. Turn on **Developer mode** (top right).
