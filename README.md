@@ -1,13 +1,19 @@
+<p align="center">
+  <img src="icons/icon128.png" alt="xAdBlock logo" width="128" height="128">
+</p>
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/xadblock/iaofjojgeafcnoilbkkoimgmbdiefngg">
+    <img src="https://img.shields.io/chrome-web-store/v/iaofjojgeafcnoilbkkoimgmbdiefngg?label=Chrome%20Web%20Store&style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Web Store version">
+  </a>
+</p>
+
 # xAdBlock
 
 A Chrome Manifest V3 extension that removes promoted posts and promoted trends on X (x.com), with two operating modes:
 
 - **Active** — blocks X's ad-tracking sidecars and strips promoted entries out of timeline GraphQL responses before X renders them, plus DOM hiding as a fallback.
 - **Passive** — lets ads and their sidecars load normally, then hides promoted posts and trends in the DOM.
-
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/iaofjojgeafcnoilbkkoimgmbdiefngg?label=Chrome%20Web%20Store&style=flat-square&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/xadblock/iaofjojgeafcnoilbkkoimgmbdiefngg)
-
-Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/xadblock/iaofjojgeafcnoilbkkoimgmbdiefngg).
 
 Updated for the redesigned X frontend rolled out on **2026-12-20**; the previous 2026-12-17 markup is still supported.
 
